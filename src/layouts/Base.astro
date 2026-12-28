@@ -48,112 +48,212 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         src: url('/fonts/MonaspaceXenon-700.woff2') format('woff2');
       }
       :root {
-        color-scheme: light dark;
-        --accent: #3b82f6;
-        --border: #8883;
-        --muted: color-mix(in srgb, currentColor 60%, transparent);
-        --radius: 0.6rem;
+        color-scheme: dark;
+        --accent: #b7f36b;
+        --accent-ink: #172010;
+        --surface: #171b20;
+        --surface-raised: #1d232a;
+        --border: #ffffff20;
+        --muted: #a4adb5;
+        --radius: 0.8rem;
         --font-body: 'Monaspace Neon', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
         --font-head: 'Monaspace Xenon', 'Monaspace Neon', ui-monospace, monospace;
       }
       * { box-sizing: border-box; }
+      html { background: #101317; }
       body {
         font-family: var(--font-body);
         line-height: 1.5;
-        max-width: 40rem;
+        max-width: 54rem;
+        min-height: 100vh;
         margin: 0 auto;
-        padding: 2.5rem 1.25rem 4rem;
+        padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 5vw, 3rem) 3rem;
+        color: #edf1f4;
+        background:
+          radial-gradient(ellipse at 82% 0%, #b7f36b12, transparent 32rem),
+          linear-gradient(160deg, #191e24 0%, #121519 68%);
       }
-      header { margin-bottom: 1.5rem; }
-      h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-family: var(--font-head); letter-spacing: -0.01em; }
-      .tagline { margin: 0; color: var(--muted); }
-
-      form {
+      .hero { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0 0 1rem;
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        width: 1.4rem;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+      h1 {
+        max-width: 13ch;
+        margin: 0;
+        font-size: clamp(2.2rem, 7vw, 4.1rem);
+        font-family: var(--font-head);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+      }
+      .tagline {
+        max-width: 38rem;
+        margin: 1rem 0 0;
+        color: var(--muted);
+        font-size: clamp(0.95rem, 2vw, 1.1rem);
+      }
+      code {
+        color: var(--accent);
+        font-family: var(--font-body);
+        font-size: 0.9em;
+      }
+      .bookmark-manager {
+        padding: clamp(1.1rem, 4vw, 2rem);
+        border: 1px solid var(--border);
+        border-radius: 1.2rem;
+        background: linear-gradient(145deg, #ffffff08, #ffffff03), var(--surface);
+        box-shadow: 0 1.5rem 4rem #0005, inset 0 1px #ffffff0b;
+      }
+      .section-heading {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.9rem;
+      }
+      .section-mark {
+        flex: 0 0 auto;
+        color: var(--accent);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .section-heading h2 {
+        margin: 0;
+        font-family: var(--font-head);
+        font-size: 1.2rem;
+      }
+      .section-copy { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.85rem; }
+      #add-bookmark {
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
         align-items: end;
-        margin: 1.5rem 0 0.5rem;
+        margin: 1.5rem 0 0;
       }
-      .field { display: flex; flex-direction: column; gap: 0.35rem; flex: 1 1 16rem; }
-      label { font-size: 0.85rem; font-weight: 600; }
+      .field { display: flex; flex-direction: column; gap: 0.45rem; flex: 1 1 16rem; }
+      label { font-size: 0.78rem; font-weight: 600; color: #d3dae0; }
       input {
-        padding: 0.6rem 0.7rem;
-        border: 1px solid var(--border);
+        min-height: 3.15rem;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid #ffffff24;
         border-radius: var(--radius);
         font: inherit;
-        background: transparent;
+        background: #0e1114;
         color: inherit;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
       }
-      input:focus-visible,
-      button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      input::placeholder { color: #737e88; }
+      input:focus-visible {
+        border-color: var(--accent);
+        outline: none;
+        box-shadow: 0 0 0 3px #b7f36b20;
+      }
+      button:focus-visible,
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
       button {
-        padding: 0.6rem 1rem;
+        min-height: 3.15rem;
+        padding: 0.65rem 1.1rem;
         border: 1px solid transparent;
         border-radius: var(--radius);
         background: var(--accent);
-        color: #fff;
+        color: var(--accent-ink);
         font: inherit;
         font-weight: 600;
         cursor: pointer;
+        transition: transform 150ms ease, filter 150ms ease;
       }
-      button:hover { filter: brightness(1.05); }
-      .hint { margin: 0 0 1.5rem; font-size: 0.8rem; color: var(--muted); }
-
-      #list-header {
+      button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+      .hint { margin: 0.55rem 0 0; font-size: 0.76rem; color: var(--muted); }
+      .status { min-height: 1.3rem; margin: 0.4rem 0 0; color: var(--accent); font-size: 0.78rem; }
+      .saved-section { margin-top: 1.6rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+      .list-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        margin: 0.5rem 0;
+        margin-bottom: 0.9rem;
       }
+      .list-header > div { display: flex; align-items: baseline; gap: 0.75rem; }
       .list-title { margin: 0; font-size: 1rem; font-family: var(--font-head); }
       .clear {
         background: transparent;
-        color: inherit;
+        color: #d2d9df;
         border: 1px solid var(--border);
+        min-height: 2.35rem;
         padding: 0.35rem 0.7rem;
         font-size: 0.8rem;
         font-weight: 500;
       }
-      .clear:hover { border-color: currentColor; }
-
-      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+      .clear:hover { border-color: #ffffff70; }
+      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
       li.bookmark {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.5rem 0.75rem;
-        padding: 0.75rem 0.9rem;
-        border: 1px solid var(--border);
+        gap: 0.45rem;
+        padding: 0.7rem 0.8rem 0.7rem 1rem;
+        border: 1px solid #ffffff12;
         border-radius: var(--radius);
+        background: var(--surface-raised);
+        transition: border-color 150ms ease, transform 150ms ease;
       }
-      .bookmark .url { flex: 1 1 12rem; overflow-wrap: anywhere; }
+      li.bookmark:hover { border-color: #b7f36b55; transform: translateY(-1px); }
+      .bookmark .url { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; color: #e7edf1; text-decoration-color: #b7f36b55; text-underline-offset: 0.2em; }
+      .bookmark .separator { white-space: pre; color: #77828c; }
       .bookmark .slug {
-        font-family: ui-monospace, "SF Mono", monospace;
-        font-size: 0.85rem;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
         padding: 0.15rem 0.5rem;
         border-radius: 999px;
-        background: color-mix(in srgb, var(--accent) 18%, transparent);
+        color: var(--accent);
+        background: #b7f36b19;
       }
       .bookmark .copy {
         background: transparent;
-        color: inherit;
+        color: #c6cdd3;
         border: 1px solid var(--border);
+        min-height: 2rem;
         padding: 0.3rem 0.6rem;
         font-size: 0.8rem;
         font-weight: 500;
       }
+      .bookmark .copy:hover { border-color: #ffffff70; }
       .empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
         margin: 0;
-        padding: 1.5rem;
+        padding: 1.4rem 1rem;
         text-align: center;
         color: var(--muted);
-        border: 1px dashed var(--border);
+        border: 1px dashed #ffffff24;
         border-radius: var(--radius);
+        font-size: 0.85rem;
       }
-
-      footer { margin-top: 2.5rem; font-size: 0.8rem; color: var(--muted); }
+      .empty-icon { color: var(--accent); font-size: 1.2rem; }
+      footer { display: flex; align-items: center; gap: 0.55rem; margin-top: 1.4rem; font-size: 0.75rem; color: var(--muted); }
+      footer::before { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); content: ""; }
+      @media (max-width: 34rem) {
+        #add-bookmark > button { width: 100%; }
+        .bookmark-manager { border-radius: 1rem; }
+        .bookmark .url { flex-basis: calc(100% - 5rem); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      }
     </style>
   </head>
   <body>
